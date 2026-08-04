@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMEF Motorista - Download Oficial</title>
+    
+    <!-- Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Phosphor (para ícones modernos e leves) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Fundo cinza bem claro */
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Animação suave para o modal de instrução */
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-animate {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Pulsação no botão de download para chamar atenção */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .btn-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- MODAL DE INSTRUÇÃO (Aparece após o clique para orientar o usuário)        -->
+    <!-- ========================================================================= -->
+    <div id="instructionModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/70 backdrop-blur-sm transition-opacity">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center border-t-8 border-red-600">
+            
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-arrow-down-tray text-3xl text-red-600"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Download Iniciado!</h2>
+            
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+                <p class="text-slate-700 text-lg leading-relaxed">
+                    Olha, clica <strong>lá em cima na notificação</strong>, escolha o aplicativo <strong>Jamef Motorista</strong>, clique em cima e use.
+                </p>
+            </div>
+            
+            <!-- Imagem ilustrativa de notificação de smartphone -->
+            <div class="flex justify-center mb-6 opacity-80">
+                <i class="ph ph-device-mobile-camera text-6xl text-slate-400"></i>
+                <i class="ph ph-arrow-up-right text-3xl text-red-500 -ml-2 -mt-2 animate-bounce"></i>
+            </div>
+            
+            <button onclick="closeModal()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 px-6 rounded-xl transition duration-200">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="glass-effect sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Imagem da Logo 1 fornecida -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs5Hr2yAqwElcY55OjQfm0lIuXzR65rCZyVb6Iiv8lTw&s=10" 
+                     alt="Logo Jamef Motorista" 
+                     class="h-10 w-auto rounded-lg shadow-sm object-cover">
+                <span class="font-bold text-xl tracking-tight text-slate-900">JAMEF <span class="text-red-600">Motorista</span></span>
+            </div>
+            
+            <div class="hidden sm:flex items-center text-sm font-medium text-slate-500">
+                <i class="ph-fill ph-shield-check text-green-500 text-lg mr-1"></i>
+                Download Seguro Oficial
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO PRINCIPAL (HERO) -->
+    <main class="flex-grow flex flex-col items-center justify-center pt-12 pb-16 px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-red-100 text-red-700 text-sm font-semibold mb-4 border border-red-200">
+                Versão mais recente atualizada
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                O aplicativo perfeito para <br class="hidden sm:block"> 
+                nossos parceiros de rota.
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto">
+                Aceite corridas, gerencie suas entregas e acompanhe seus ganhos em tempo real. Instale o aplicativo Jamef Motorista diretamente no seu celular.
+            </p>
+
+            <!-- ========================================================================= -->
+            <!-- BOTÃO DE DOWNLOAD PRINCIPAL                                               -->
+            <!-- (A lógica de não sair da página está no JavaScript no final do arquivo)   -->
+            <!-- ========================================================================= -->
+            <button id="mainDownloadBtn" class="btn-pulse relative inline-flex items-center justify-center gap-3 bg-red-600 hover:bg-red-700 text-white text-lg sm:text-xl font-bold py-4 px-10 rounded-2xl shadow-xl hover:shadow-red-500/30 transition-all duration-300 w-full sm:w-auto overflow-hidden group">
+                <!-- Efeito de brilho no botão -->
+                <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                
+                <i class="ph-bold ph-android-logo text-2xl"></i>
+                Baixar Aplicativo Agora
+            </button>
+            <p class="mt-4 text-sm text-slate-500 flex items-center justify-center gap-1">
+                <i class="ph ph-info text-slate-400"></i> Download direto do arquivo APK (Para Android)
+            </p>
+        </div>
+
+        <!-- SEÇÃO DE SCREENSHOTS (Imagens 2, 3 e 4 fornecidas) -->
+        <div class="w-full max-w-5xl mx-auto mt-8">
+            <h3 class="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-8">Conheça o Aplicativo</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Imagem 2 -->
+                <div class="bg-white rounded-3xl p-2 shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjjUu0zJOSo0jhz1bav0iAUXIG4K0gBtXazCayqadVYg&s=10" 
+                         alt="Tela do aplicativo 1" 
+                         class="w-full h-auto rounded-2xl object-cover aspect-[4/3] sm:aspect-auto sm:h-64 bg-slate-100">
+                </div>
+                
+                <!-- Imagem 3 -->
+                <div class="bg-white rounded-3xl p-2 shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR63yrKBS3eb5hO9Ws_jP6jkQX0fWbtOHIdMz7RKcN4Pg&s=10" 
+                         alt="Tela do aplicativo 2" 
+                         class="w-full h-auto rounded-2xl object-cover aspect-[4/3] sm:aspect-auto sm:h-64 bg-slate-100">
+                </div>
+                
+                <!-- Imagem 4 -->
+                <div class="bg-white rounded-3xl p-2 shadow-lg border border-slate-100 hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP9rJV3DUvqGvjRsBeCyarUQcDIc3Kaa2oyXlKILzFmQ&s=10" 
+                         alt="Tela do aplicativo 3" 
+                         class="w-full h-auto rounded-2xl object-cover aspect-[4/3] sm:aspect-auto sm:h-64 bg-slate-100">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 JAMEF Transportes. Todos os direitos reservados.
+            </p>
+            <p class="text-slate-400 text-xs mt-2">
+                Para suporte na instalação, entre em contato com a central do motorista.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE FUNCIONAMENTO (DOWNLOAD E MODAL) -->
+    <script>
+        // ==========================================================================================
+        // ⚠️ ATENÇÃO: EDITE O URL DE DOWNLOAD DIRETO ABAIXO ⚠️
+        // Substitua 'SEU_LINK_DE_DOWNLOAD_AQUI.apk' pelo link real de onde o arquivo está hospedado.
+        // Exemplo: 'https://seusite.com/arquivos/JamefMotorista_v1.0.apk'
+        // ==========================================================================================
+        const URL_DOWNLOAD_DIRETO = 'SEU_LINK_DE_DOWNLOAD_AQUI.apk'; 
+        // ==========================================================================================
+
+
+        // Elementos da página
+        const downloadBtn = document.getElementById('mainDownloadBtn');
+        const instructionModal = document.getElementById('instructionModal');
+
+        // Função para fechar o modal
+        function closeModal() {
+            instructionModal.classList.add('hidden');
+        }
+
+        // Evento de clique no botão de download
+        downloadBtn.addEventListener('click', function(event) {
+            // Previne qualquer comportamento padrão de link que tiraria a pessoa da página
+            event.preventDefault();
+
+            // 1. LÓGICA DE DOWNLOAD NA MESMA PÁGINA
+            // Cria um elemento <a> invisível para forçar o download sem sair da tela atual
+            const linkInvisivel = document.createElement('a');
+            linkInvisivel.href = URL_DOWNLOAD_DIRETO;
+            
+            // O atributo 'download' orienta o navegador a baixar em vez de navegar
+            linkInvisivel.setAttribute('download', 'JamefMotorista.apk'); 
+            
+            // Adiciona ao corpo, clica e remove imediatamente
+            document.body.appendChild(linkInvisivel);
+            linkInvisivel.click();
+            document.body.removeChild(linkInvisivel);
+
+            // 2. MOSTRAR AS INSTRUÇÕES SOLICITADAS
+            // Exibe o aviso "olha, clica lá em cima na notificação..."
+            instructionModal.classList.remove('hidden');
+        });
+
+        // Adiciona um estilo especial para animação de brilho que usamos no CSS do Tailwind no botão
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shimmer {
+                100% { transform: translateX(100%); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
